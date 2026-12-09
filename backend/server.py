@@ -847,12 +847,10 @@ async def get_weather(
             "next_rain_probability": next_window,
             "rain_alert": next_window >= 60
         }
-
     except Exception:
-        return {
-            "available": False,
-            "message": "Previsão indisponível no momento."
-        }
+        import logging
+        logging.exception("ERRO AO BUSCAR PREVISÃO DO TEMPO")
+        return {"available": False, "message": "Previsão indisponível no momento."}
 
 
 # GEMINI ASSISTANT
